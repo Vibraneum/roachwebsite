@@ -1,23 +1,29 @@
 ---
 /**
- * Header Component
- * Premium navigation with theme toggle
+ * Header Component – iRise Capital
+ * Supports basePath prop for use on sub-pages like /irise
  */
 
+interface Props {
+  basePath?: string;
+}
+
+const { basePath = '' } = Astro.props;
+
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/#about', label: 'About' },
-  { href: '/#team', label: 'Team' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#investments', label: 'Investments' },
-  { href: '/#contact', label: 'Contact' },
+  { href: basePath || '/', label: 'Home' },
+  { href: `${basePath}#about`, label: 'About' },
+  { href: `${basePath}#team`, label: 'Team' },
+  { href: `${basePath}#services`, label: 'Services' },
+  { href: `${basePath}#investments`, label: 'Investments' },
+  { href: `${basePath}#contact`, label: 'Contact' },
 ];
 ---
 
 <header class="header" id="header">
   <div class="header__inner container">
     <!-- Logo -->
-    <a href="/" class="header__logo">
+    <a href={basePath || '/'} class="header__logo">
       <span class="logo-i">i</span><span class="logo-rise">Rise</span><span class="logo-capital"> Capital</span>
     </a>
 
@@ -40,7 +46,7 @@ const navLinks = [
           <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
         </svg>
       </a>
-      
+
       <a href="https://www.instagram.com/irisecapital?igsh=MTNyYm04bXE2N3RiOA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -68,7 +74,7 @@ const navLinks = [
       </button>
 
       <!-- CTA -->
-      <a href="/#contact" class="header__cta">Get Started</a>
+      <a href={`${basePath}#contact`} class="header__cta">Get Started</a>
 
       <!-- Mobile Toggle -->
       <button class="header__mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
@@ -89,7 +95,7 @@ const navLinks = [
           </li>
         ))}
         <li>
-          <a href="/#contact" class="header__mobile-cta">Get Started</a>
+          <a href={`${basePath}#contact`} class="header__mobile-cta">Get Started</a>
         </li>
       </ul>
     </nav>
@@ -383,7 +389,7 @@ const navLinks = [
 <script>
   // Header scroll effect
   const header = document.getElementById('header');
-  
+
   function updateHeader() {
     if (window.scrollY > 50) {
       header?.classList.add('scrolled');
@@ -391,7 +397,7 @@ const navLinks = [
       header?.classList.remove('scrolled');
     }
   }
-  
+
   window.addEventListener('scroll', updateHeader);
   updateHeader();
 
@@ -416,22 +422,22 @@ const navLinks = [
 
   // Theme toggle
   const themeToggle = document.getElementById('theme-toggle');
-  
+
   function setTheme(theme: string) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
   }
-  
+
   // Load saved theme
   const savedTheme = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
+
   if (savedTheme) {
     setTheme(savedTheme);
   } else if (prefersDark) {
     setTheme('dark');
   }
-  
+
   themeToggle?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
     setTheme(current === 'dark' ? 'light' : 'dark');

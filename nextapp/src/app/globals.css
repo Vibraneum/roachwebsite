@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+/* ============================================
+   COMIC BOOK DESIGN SYSTEM
+   ============================================ */
+@theme inline {
+
+  /* ── Palette ── */
+  --color-paper:        #FAFAF0;   /* cream comic paper */
+  --color-paper-dark:   #F2F0DC;
+  --color-ink:          #0D0D0D;   /* near-black ink */
+  --color-ink-mid:      #2A2A2A;
+  --color-ink-light:    #5A5A5A;
+  --color-ink-ghost:    #AAAAAA;
+
+  /* Bold primaries */
+  --color-yellow:       #FFE500;   /* classic comic yellow */
+  --color-red:          #E63946;   /* comic red */
+  --color-blue:         #2F6FBF;   /* comic blue */
+  --color-blue-light:   #457B9D;
+  --color-green:        #2D9E6B;
+
+  /* Butter Chicken warm */
+  --color-butter:       #C8714A;
+  --color-butter-light: #E89A72;
+
+  /* Dark panel (Markets, Gaming) */
+  --color-panel-dark:   #1A1A2E;
+  --color-panel-mid:    #16213E;
+
+  /* ── Typography ── */
+  --font-comic:   'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', cursive;
+  --font-display: var(--font-bangers), Impact, 'Arial Black', sans-serif;
+  --font-sans:    var(--font-dm-sans), system-ui, sans-serif;
+
+  /* ── Border width for comic panels ── */
+  --border-panel: 3px;
+  --border-heavy: 4px;
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes float-panel {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-6px) rotate(0.3deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(-1deg); }
+  50%       { transform: rotate(1deg); }
+}
+
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.85) rotate(-2deg); }
+  70%  { transform: scale(1.04) rotate(0.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Subtle halftone texture via CSS */
+  background-image: radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-paper-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-ink); border-radius: 0; }
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+/* ============================================
+   HALFTONE PATTERNS
+   ============================================ */
+.halftone-bg {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.07) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.halftone-yellow {
+  background-color: var(--color-yellow);
+  background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.halftone-dark {
+  background-color: var(--color-ink);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+/* ============================================
+   COMIC PANEL — the core building block
+   ============================================ */
+.panel {
+  border: var(--border-panel) solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-ink);
+  background: var(--color-paper);
+}
+
+.panel-dark {
+  border: var(--border-panel) solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-yellow);
+  background: var(--color-panel-dark);
+  color: #EEEEDD;
+}
+
+.panel-yellow {
+  border: var(--border-panel) solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-ink);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+.panel-hover {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.panel-hover:hover {
+  box-shadow: 8px 8px 0 var(--color-ink);
+  transform: translate(-2px, -2px);
+}
+
+/* ============================================
+   SPEECH BUBBLE
+   ============================================ */
+.speech-bubble {
+  position: relative;
+  background: white;
+  border: var(--border-panel) solid var(--color-ink);
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 28px;
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 18px solid var(--color-ink);
+}
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 15px solid white;
+  z-index: 1;
+}
+
+.thought-bubble {
+  position: relative;
+  background: white;
+  border: var(--border-panel) solid var(--color-ink);
+  border-radius: 50px;
+  padding: 1rem 1.5rem;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+/* Display — Bangers, all caps comic style */
+.t-comic-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.t-comic-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.0;
+  text-transform: uppercase;
+}
+
+.t-comic-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Comic Sans — for fun/personal bits */
+.t-comic-sans {
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.t-comic-sans-lg {
+  font-family: var(--font-comic);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* Body */
+.t-body     { font-size: 1rem; line-height: 1.7; }
+.t-body-sm  { font-size: 0.875rem; line-height: 1.65; }
+.t-label    {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.t-caption  { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-light); }
+.t-mono     { font-family: monospace; font-size: 0.875rem; }
+
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
+.col-editorial {
+  width: 100%;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.col-wide {
+  width: 100%;
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ============================================
+   CHAPTER THEMING
+   ============================================ */
+.chapter-light { background: var(--color-paper); color: var(--color-ink); }
+.chapter-dark  { background: var(--color-panel-dark); color: #EEEEDD; }
+
+/* ============================================
+   ONOMATOPOEIA / ACTION WORDS
+   ============================================ */
+.action-word {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 3px var(--color-ink);
+  color: var(--color-yellow);
+  text-shadow: 4px 4px 0 var(--color-ink);
+  line-height: 1;
+}
+
+/* ============================================
+   IMAGE UTILITIES
+   ============================================ */
+.photo-landscape { aspect-ratio: 16 / 9; display: block; width: 100%; object-fit: cover; }
+.photo-portrait  { aspect-ratio: 3 / 4;  display: block; width: 100%; object-fit: cover; }
+.photo-square    { aspect-ratio: 1 / 1;  display: block; width: 100%; object-fit: cover; }
+
+.img-placeholder {
+  background: var(--color-paper-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--color-ink-ghost);
+  color: var(--color-ink-ghost);
+  font-family: var(--font-comic);
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   STARS (Google review style)
+   ============================================ */
+.star-filled  { color: #F4B942; }
+.star-empty   { color: #D1D1D1; }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+.animate-float { animation: float-panel 4s ease-in-out infinite; }
+.animate-pop   { animation: pop-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
