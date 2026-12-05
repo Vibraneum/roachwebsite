@@ -4,9 +4,9 @@
     "version": "1.0.0",
     "description": "Irise Capital - Empowering Informed Investment Decisions",
     "scripts": {
-        "dev": "astro dev",
-        "start": "astro dev",
-        "build": "astro check && astro build",
+        "dev": "npm --prefix nextapp run dev",
+        "start": "npm --prefix nextapp run start",
+        "build": "node --input-type=commonjs -e \"const { execSync } = require('child_process'); const fs = require('fs'); execSync('npm --prefix nextapp ci && npm --prefix nextapp run build', { stdio: 'inherit' }); fs.rmSync('dist', { recursive: true, force: true }); fs.cpSync('nextapp/out', 'dist', { recursive: true });\"",
         "preview": "astro preview",
         "astro": "astro"
     },
