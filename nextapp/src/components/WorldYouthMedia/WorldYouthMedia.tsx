@@ -80,7 +80,7 @@ interface GlassCardProps {
   children: React.ReactNode;
   className?: string;
   title: string;
-  icon: React.ElementType;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 const GlassCard = ({ children, className = "", title, icon: Icon }: GlassCardProps) => (
